@@ -262,6 +262,63 @@ void LCD_draw_state_auto_calibration(int16_t true_azimuth_deg)
 		draw_compass(true_azimuth_deg);
 	}
 	while (u8g2_NextPage(&u8g2));
+	
+	//u8g2_FirstPage(&u8g2);
+	//do
+	//{
+		//u8g2_SetFont(&u8g2, u8g2_font_5x8_tf);
+		//draw_state("AUTO CALIB");
+		//
+		//snprintf(buff, sizeof(buff), "TRUE: %d deg", true_azimuth_deg);
+		//u8g2_DrawStr(&u8g2, 0, 16, buff);
+		//
+		//u8g2_DrawStr(&u8g2, 0, 25, "offsets:");
+		//
+		//int16_t offX;
+		//mag_get_offsetX(MAG_OFFSET_PROFILE_AUTO, &offX);
+		//snprintf(buff, sizeof(buff), "X: %d uT", LSB_to_micro_tesla(offX));
+		//u8g2_DrawStr(&u8g2, 0, 33, buff);
+		//
+		//int16_t offY;
+		//mag_get_offsetY(MAG_OFFSET_PROFILE_AUTO, &offY);
+		//snprintf(buff, sizeof(buff), "Y: %d uT", LSB_to_micro_tesla(offY));
+		//u8g2_DrawStr(&u8g2, 0, 40, buff);
+		//
+		//int16_t offZ;
+		//mag_get_offsetZ(MAG_OFFSET_PROFILE_AUTO, &offZ);
+		//snprintf(buff, sizeof(buff), "Z: %d uT", LSB_to_micro_tesla(offZ));
+		//u8g2_DrawStr(&u8g2, 0, 47, buff);
+		//
+		//u8g2_DrawStr(&u8g2, 0, 56, "Approx field:");
+		//snprintf(buff, sizeof(buff), "%d uT", LSB_to_micro_tesla(get_approx_total_field()));
+		//u8g2_DrawStr(&u8g2, 0, 63, buff);
+		//
+		//// draw_compass(true_azimuth_deg);
+		//
+		//int16_t acc[3];
+		//int16_t mag[3];
+		//LSM303AGR_read_acc_unshifted(acc);
+		//LSM303AGR_read_mag(mag);
+		//
+		//snprintf(buff, sizeof(buff), "ACC");
+		//u8g2_DrawStr(&u8g2, 80, 10, buff);
+		//snprintf(buff, sizeof(buff), "%5d", acc[0]);
+		//u8g2_DrawStr(&u8g2, 80, 17, buff);
+		//snprintf(buff, sizeof(buff), "%5d", acc[1]);
+		//u8g2_DrawStr(&u8g2, 80, 24, buff);
+		//snprintf(buff, sizeof(buff), "%5d", acc[2]);
+		//u8g2_DrawStr(&u8g2, 80, 31, buff);
+		//
+		//snprintf(buff, sizeof(buff), "MAG");
+		//u8g2_DrawStr(&u8g2, 80, 40, buff);
+		//snprintf(buff, sizeof(buff), "%5d", mag[0]);
+		//u8g2_DrawStr(&u8g2, 80, 47, buff);
+		//snprintf(buff, sizeof(buff), "%5d", mag[1]);
+		//u8g2_DrawStr(&u8g2, 80, 54, buff);
+		//snprintf(buff, sizeof(buff), "%5d", mag[2]);
+		//u8g2_DrawStr(&u8g2, 80, 61, buff);
+	//}
+	//while (u8g2_NextPage(&u8g2));
 }
 
 void LCD_draw_state_calibrating(int16_t mag_off[3])

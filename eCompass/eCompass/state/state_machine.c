@@ -10,7 +10,7 @@ button_event_t state_machine_step()
 	button_service_get(&ev);
 
 	
-	uart_send_byte('A' + ev);
+	// uart_send_byte('A' + ev);
 	
 	switch(state_get())
 	{

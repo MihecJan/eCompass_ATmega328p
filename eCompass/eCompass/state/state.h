@@ -2,7 +2,7 @@
 #define STATE_H_
 
 
-#define SEND_GRAPHIC_UART
+// #define SEND_GRAPHIC_UART
 
 #include <stdint.h>
 

@@ -13,6 +13,8 @@
 #include "math/tiltcomp.h"
 #include "math/util.h"
 #include "LCD/lcd.h"
+#include "hal/btn/btn_hal.h"
+#include "services/button_service.h"
 
 #include  "services/uart_service.h"
 
@@ -90,8 +92,9 @@ uint8_t eCompass_mag_azimuth(int32_t *psi_out)
 	LSM303AGR_read_acc_unshifted(acc);
 	LSM303AGR_read_mag(mag);
 	
+	
 	// NED: iecompass(magX, magY, magZ, accX, accY, accZ);
-	iecompass(-mag[0], mag[1], -mag[2], acc[0], -acc[1], acc[2]);
+	iecompass(-mag[0], -mag[1], -mag[2], acc[0], acc[1], acc[2]);
 	
 	int32_t psi = get_psi();
 	//snprintf(buff, sizeof(buff), "%ld\n\r", 36000 - ((psi + 36000) % 36000));
@@ -99,7 +102,7 @@ uint8_t eCompass_mag_azimuth(int32_t *psi_out)
 	psi += 36000;
 	psi %= 36000;
 	
-	*psi_out = 36000 - psi;
+	*psi_out = psi;
 	
 	return 0;
 }
@@ -136,29 +139,57 @@ void mag_hardiron_calibration_run(void)
 	_delay_ms(100);
 	
 	uint16_t i = 0;
-	while (elapsed < MAG_HARD_CALIB_TIME_MS)
-	{
-		LSM303AGR_read_mag(mag);
-		math_mag_calib_hard_update(mag);
-		math_mag_calib_hard_compute_offset();
-		
-		math_mag_get_offset(mag_off);
-		
-		#ifdef DEBUG
+	//while (elapsed < MAG_HARD_CALIB_TIME_MS)
+	//{
+		//LSM303AGR_read_mag(mag);
+		//math_mag_calib_hard_update(mag);
+		//math_mag_calib_hard_compute_offset();
+		//
+		//math_mag_get_offset(mag_off);
+		//
+		//#ifdef DEBUG
+			//snprintf(buff, sizeof(buff), "X: %d, Y: %d, Z: %d\r\n", mag_off[0], mag_off[1], mag_off[2]);
+			//status_cb(buff);
+		//#endif
+		//
+		//if (i % 10 == 0)
+		//{
+			//LCD_draw_state_calibrating(mag_off);
+		//}
+//
+		//_delay_ms(MAG_HARD_CALIB_PERIOD_MS);
+		//elapsed += MAG_HARD_CALIB_PERIOD_MS;
+		//
+		//i++;
+	//}
+	
+		button_event_t ev;
+		do
+		{
+			button_hal_poll();
+			button_service_get(&ev);
+					
+			LSM303AGR_read_mag(mag);
+			math_mag_calib_hard_update(mag);
+			math_mag_calib_hard_compute_offset();
+			
+			math_mag_get_offset(mag_off);
+			
+			#ifdef DEBUG
 			snprintf(buff, sizeof(buff), "X: %d, Y: %d, Z: %d\r\n", mag_off[0], mag_off[1], mag_off[2]);
 			status_cb(buff);
-		#endif
-		
-		if (i % 10 == 0)
-		{
-			LCD_draw_state_calibrating(mag_off);
-		}
-
-		_delay_ms(MAG_HARD_CALIB_PERIOD_MS);
-		elapsed += MAG_HARD_CALIB_PERIOD_MS;
-		
-		i++;
-	}
+			#endif
+			
+			if (i % 10 == 0)
+			{
+				LCD_draw_state_calibrating(mag_off);
+			}
+			
+			_delay_ms(MAG_HARD_CALIB_PERIOD_MS);
+			elapsed += MAG_HARD_CALIB_PERIOD_MS;
+			
+			i++;
+		} while (ev != BTN_EVENT_ENTER);
 
 	math_mag_calib_hard_compute_offset();
 
@@ -298,7 +329,7 @@ uint8_t eCompass_angles(int16_t *phi_out, int16_t *the_out, int16_t *psi_out)
 	LSM303AGR_read_mag(mag);
 	
 	// NED: iecompass(magX, magY, magZ, accX, accY, accZ);
-	iecompass(-mag[0], mag[1], -mag[2], acc[1], -acc[1], acc[2]);
+	iecompass(-mag[0], -mag[1], -mag[2], acc[0], acc[1], acc[2]);
 	
 	*phi_out = get_phi();
 	*the_out = get_the();

@@ -65,6 +65,14 @@ void app_process()
 	int16_t true_azimuth_deg;
 	int8_t true_azimuth_rem;
 	int16_t manual_offset[3];
+	
+	int16_t acc[3];
+	int16_t mag[3];
+	LSM303AGR_read_mag(mag);
+	LSM303AGR_read_acc_unshifted(acc);
+	
+	snprintf(buff, sizeof(buff), "ax:%d,ay:%d,az:%d,mx:%d,my:%d,mz:%d\r\n", acc[0],  acc[1],  acc[2], mag[0],  mag[1],  mag[2]);
+	uart_send_string(buff);
 			
 	switch(state_get())
 	{
@@ -211,7 +219,7 @@ void init()
 	
 	uart_rx_init();
 	
-	uart_init(250000);
+	uart_init(117000);
 
 	sei();
 	
