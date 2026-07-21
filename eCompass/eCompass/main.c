@@ -42,12 +42,12 @@ int main(void)
 	//{
 		//_delay_ms(100);
 	//}
-				
+					
     while (1)
     {
 	    app_process();
 	    
-	    _delay_ms(1);
+	    _delay_ms(10);
     }
 }
 
@@ -73,6 +73,8 @@ void app_process()
 	
 	snprintf(buff, sizeof(buff), "ax:%d,ay:%d,az:%d,mx:%d,my:%d,mz:%d\r\n", acc[0],  acc[1],  acc[2], mag[0],  mag[1],  mag[2]);
 	uart_send_string(buff);
+	
+	return;
 			
 	switch(state_get())
 	{
